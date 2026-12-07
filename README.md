@@ -12,19 +12,26 @@ After setup, it is recommended you update this README to describe your custom im
 To rebase an existing atomic Fedora installation to the latest build:
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
+
+  ```shell
   rpm-ostree rebase ostree-unverified-registry:ghcr.io/ethernium/etheros:latest
   ```
+
 - Reboot to complete the rebase:
-  ```
+
+  ```shell
   systemctl reboot
   ```
+
 - Then rebase to the signed image, like so:
-  ```
+
+  ```shell
   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ethernium/etheros:latest
   ```
+
 - Reboot again to complete the installation
-  ```
+
+  ```shell
   systemctl reboot
   ```
 
